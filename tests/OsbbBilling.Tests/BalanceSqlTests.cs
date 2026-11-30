@@ -11,6 +11,7 @@ namespace OsbbBilling.Tests;
 
 [Trait("Category", "Integration")]
 [Trait("Database", "SqlWrite")]
+[Collection("SQL Server")]
 public class BalanceSqlTests : SqlDatabaseTestBase
 {
     private async Task AssertMatchesSqlViewAsync(AccountBalanceViewModel balance)

@@ -16,6 +16,7 @@ public sealed class SqlServerFactAttribute : FactAttribute
 }
 
 [Trait("Category", "Integration")]
+[Collection("SQL Server")]
 public class DatabaseReadTests
 {
     private static OsbbDbContext CreateContext() => new(

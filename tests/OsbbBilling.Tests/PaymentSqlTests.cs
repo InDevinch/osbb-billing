@@ -5,6 +5,7 @@ namespace OsbbBilling.Tests;
 
 [Trait("Category", "Integration")]
 [Trait("Database", "SqlWrite")]
+[Collection("SQL Server")]
 public class PaymentSqlTests : SqlDatabaseTestBase
 {
     private static Task<HttpResponseMessage> RegisterAsync(HttpClient client, string reference, string amount = "500.25", int accountId = 2) =>

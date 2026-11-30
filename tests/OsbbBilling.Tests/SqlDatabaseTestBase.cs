@@ -31,7 +31,8 @@ public abstract class SqlDatabaseTestBase : IAsyncLifetime
     {
         var configured = Environment.GetEnvironmentVariable("OSBB_SQLSERVER_TEST_CONNECTION_STRING");
         if (string.IsNullOrWhiteSpace(configured)) return;
-        var settings = new SqlConnectionStringBuilder(configured) { InitialCatalog = "master" };
+        // Для одноразових БД не залишаємо окремі пули відкритих з'єднань.
+        var settings = new SqlConnectionStringBuilder(configured) { InitialCatalog = "master", Pooling = false };
         masterConnection = settings.ConnectionString;
         settings.InitialCatalog = databaseName;
         connection = settings.ConnectionString;

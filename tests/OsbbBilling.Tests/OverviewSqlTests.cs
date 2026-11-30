@@ -8,6 +8,7 @@ namespace OsbbBilling.Tests;
 
 [Trait("Category", "Integration")]
 [Trait("Database", "SqlWrite")]
+[Collection("SQL Server")]
 public class OverviewSqlTests : SqlDatabaseTestBase
 {
     private static void AssertMoney(string html, string label, string amount) =>

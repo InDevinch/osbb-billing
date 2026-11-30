@@ -5,6 +5,7 @@ namespace OsbbBilling.Tests;
 
 [Trait("Category", "Integration")]
 [Trait("Database", "SqlWrite")]
+[Collection("SQL Server")]
 public class CatalogSqlTests : SqlDatabaseTestBase
 {
     private static Dictionary<string, string> VersionFields(decimal price) => new()

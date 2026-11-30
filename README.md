@@ -60,6 +60,8 @@ dotnet run --project src/OsbbBilling.Web --launch-profile http
 
 ## Файли проєкту
 
+Послідовність операцій і приклад розрахунку: [інструкція користування](docs/usage.md).
+
 - `src/OsbbBilling.Web` — MVC-застосунок.
 - `database` — структура БД, тестові дані, приклади операцій і перевірки.
 - `tests/OsbbBilling.Tests` — перевірки моделі, форм, прав доступу та операцій із рахунками.
@@ -77,3 +79,5 @@ dotnet test --filter "Category!=Integration"
 Для перевірки відповідності моделі наявній БД та читання всіх таблиць задайте локальну змінну `OSBB_TEST_CONNECTION_STRING` і виконайте `dotnet test --filter "FullyQualifiedName~DatabaseReadTests"`. Ці тести виконують лише запити читання.
 
 Для SQL-тестів запису задайте `OSBB_SQLSERVER_TEST_CONNECTION_STRING` із доступом до створення тестових БД та виконайте `dotnet test --filter "Database=SqlWrite"`. Кожен тест створює окрему базу з префіксом `OSBB_Billing_IntegrationTest_` і видаляє її після перевірки. Перевіряються відкат при помилці, одночасні зміни, тарифні періоди та збереження фінансової історії.
+
+SQL-тести об’єднано в послідовну групу, щоб не створювати багато баз одночасно на одному сервері. Окремий наскрізний сценарій можна запустити командою `dotnet test --filter "FullyQualifiedName~BillingWorkflowSqlTests"` з тією самою змінною підключення.

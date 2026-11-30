@@ -5,6 +5,7 @@ namespace OsbbBilling.Tests;
 
 [Trait("Category", "Integration")]
 [Trait("Database", "SqlWrite")]
+[Collection("SQL Server")]
 public class MeterSqlTests : SqlDatabaseTestBase
 {
     private static Dictionary<string, string> Reading(int meterId, string period, string date, string value) => new()
