@@ -4,6 +4,10 @@
 }
 <h1>Нарахування: @Model.Account.AccountNumber</h1>
 <partial name="_OwnerAccountNavigation" model="Model.Account" />
+@if (Model.Period.HasValue && Model.Period.Value.Day == 1)
+{
+    <p><a asp-controller="Invoices" asp-action="Details" asp-route-id="@Model.Account.AccountId" asp-route-period="@Model.Period.Value.ToString("yyyy-MM-dd")">Квитанція за обраний місяць</a></p>
+}
 <form asp-action="Charges" asp-route-id="@Model.Account.AccountId" method="get" class="row g-2 mb-3">
     <div class="col-sm-6 col-md-4">
         <label asp-for="Period" class="form-label">Місяць — перше число</label>

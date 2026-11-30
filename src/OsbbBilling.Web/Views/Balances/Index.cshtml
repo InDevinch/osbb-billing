@@ -3,6 +3,10 @@
     ViewData["Title"] = "Баланси рахунків";
 }
 <h1>Баланси рахунків</h1>
+@if (ViewData.ModelState.IsValid)
+{
+    <p><a class="btn btn-outline-primary" asp-action="Export" asp-route-buildingId="@Model.BuildingId" asp-route-search="@Model.Search">Експорт вибірки у CSV</a></p>
+}
 <p class="text-secondary">Поточні суми за весь період обліку. Борги й аванси різних рахунків не переносяться між платниками.</p>
 <form asp-action="Index" method="get" class="row g-2 mb-3">
     <div class="col-md-4">

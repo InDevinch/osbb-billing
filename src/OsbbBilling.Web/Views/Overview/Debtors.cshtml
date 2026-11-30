@@ -3,6 +3,10 @@
     ViewData["Title"] = "Боржники";
 }
 <h1>Боржники</h1>
+@if (ViewData.ModelState.IsValid)
+{
+    <p><a class="btn btn-outline-primary" asp-action="ExportDebtors" asp-route-buildingId="@Model.BuildingId" asp-route-search="@Model.Search" asp-route-minimumDebt="@Model.MinimumDebt?.ToString(System.Globalization.CultureInfo.InvariantCulture)">Експорт вибірки у CSV</a></p>
+}
 <p class="text-secondary">Рахунки з поточним непогашеним боргом, включаючи завершені. Один платник може мати кілька рахунків у списку.</p>
 <form asp-action="Debtors" method="get" class="row g-2 mb-3">
     <div class="col-md-4">

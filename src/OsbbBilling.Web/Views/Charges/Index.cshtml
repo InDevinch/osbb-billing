@@ -38,6 +38,10 @@
     </div>
 </form>
 <p class="text-secondary">Знайдено: @Model.TotalCount · Загальна сума: @Model.TotalAmount.ToString("0.00") грн</p>
+@if (Model.AccountId.HasValue && Model.Period.HasValue && Model.Period.Value.Day == 1)
+{
+    <p><a asp-controller="Invoices" asp-action="Details" asp-route-id="@Model.AccountId" asp-route-period="@Model.Period.Value.ToString("yyyy-MM-dd")">Квитанція за обраний місяць</a></p>
+}
 @if (Model.Charges.Count == 0)
 {
     <p>Нарахувань за обраними умовами не знайдено.</p>

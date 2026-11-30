@@ -11,6 +11,7 @@ using OsbbBilling.Web.Services;
 using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
+QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
 builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
@@ -26,6 +27,8 @@ builder.Services.AddScoped<ChargeGenerationService>();
 builder.Services.AddScoped<PaymentRegistrationService>();
 builder.Services.AddScoped<AccountBalanceService>();
 builder.Services.AddScoped<FinancialOverviewService>();
+builder.Services.AddScoped<InvoiceService>();
+builder.Services.AddSingleton<InvoicePdfService>();
 builder.Services.AddDbContext<OsbbDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("OsbbBilling")));
 builder.Services.AddScoped<IPasswordHasher<AppUser>, PasswordHasher<AppUser>>();

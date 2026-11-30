@@ -559,6 +559,11 @@
         "resolved": "13.0.3",
         "contentHash": "HrC5BXdl00IP9zeV+0Z848QWPAoCr9P3bDEZguI+gkLcBKAOxix/tLEAAHC+UvDNPv4a2d18lOReHMOagPa+zQ=="
       },
+      "QuestPDF": {
+        "type": "Transitive",
+        "resolved": "2026.9.2",
+        "contentHash": "Nc7nvV/CmL/lonuw1mTQbiETfU7EZoM2kZ9YRgdbC5VivVjxsMHPJ18g4t5FMx/jUGh6XpJXFfW1rFWvAYOeTg=="
+      },
       "System.ClientModel": {
         "type": "Transitive",
         "resolved": "1.8.0",
@@ -651,6 +656,7 @@
         "dependencies": {
           "Microsoft.Data.SqlClient": "[6.1.7, )",
           "Microsoft.EntityFrameworkCore.SqlServer": "[10.0.14, )",
+          "QuestPDF": "[2026.9.2, )",
           "System.Security.Cryptography.Pkcs": "[10.0.13, )"
         }
       }

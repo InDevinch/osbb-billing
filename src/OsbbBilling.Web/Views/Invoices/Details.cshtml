@@ -1,0 +1,53 @@
+@model InvoiceViewModel
+@{
+    ViewData["Title"] = "Квитанція " + Model.Account.AccountNumber;
+}
+<h1>Квитанція: @Model.Account.AccountNumber</h1>
+<form asp-action="Details" asp-route-id="@Model.Account.AccountId" method="get" class="row g-2 mb-4">
+    <div class="col-sm-6 col-md-4">
+        <label asp-for="Period" class="form-label">Місяць — перше число</label><input asp-for="Period" class="form-control" required />
+    </div>
+    <div class="col-sm-6 d-flex align-items-end gap-2">
+        <button class="btn btn-outline-primary" type="submit">Показати</button>
+        @if (Model.Lines.Count > 0)
+        {
+            <a class="btn btn-primary" asp-action="Pdf" asp-route-id="@Model.Account.AccountId" asp-route-period="@Model.Period.ToString("yyyy-MM-dd")">Завантажити PDF</a>
+        }
+    </div>
+</form>
+<p>@Model.Account.OwnerName<br />@Model.Account.Address · приміщення @Model.Account.PremiseNumber</p>
+<p class="text-secondary">Період: @Model.Period.ToString("MM.yyyy") · Сформовано: @Model.GeneratedAtUtc.ToString("dd.MM.yyyy HH:mm") UTC</p>
+@if (Model.Lines.Count == 0)
+{
+    <p>Нарахувань за цей місяць немає.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table">
+            <thead><tr><th scope="col">Послуга</th><th scope="col">Кількість</th><th scope="col">Ціна, грн</th><th scope="col">Нараховано, грн</th><th scope="col">Сплачено, грн</th><th scope="col">Борг, грн</th></tr></thead>
+            <tbody>
+            @foreach (var line in Model.Lines)
+            {
+                <tr><td>@line.ServiceName</td><td>@line.Quantity.ToString("0.###") @line.Unit</td><td>@line.UnitPrice.ToString("0.####")</td><td>@line.Amount.ToString("0.00")</td><td>@line.PaidAmount.ToString("0.00")</td><td>@line.DebtAmount.ToString("0.00")</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <dl class="row">
+        <dt class="col-sm-5">Нараховано за місяць</dt><dd class="col-sm-7">@Model.TotalCharged.ToString("0.00") грн</dd>
+        <dt class="col-sm-5">Сплачено за ці нарахування</dt><dd class="col-sm-7">@Model.TotalPaid.ToString("0.00") грн</dd>
+        <dt class="col-sm-5">Залишок за місяць</dt><dd class="col-sm-7">@Model.RemainingDebt.ToString("0.00") грн</dd>
+        <dt class="col-sm-5">Поточний борг рахунку за всі місяці</dt><dd class="col-sm-7">@Model.Account.DebtAmount.ToString("0.00") грн</dd>
+        <dt class="col-sm-5">Поточний аванс рахунку</dt><dd class="col-sm-7">@Model.Account.CreditAmount.ToString("0.00") грн</dd>
+    </dl>
+    <p class="text-secondary">Стан оплати наведено на момент формування. Це квитанція з нарахуваннями, а не підтвердження оплати. Реквізити для оплати надає бухгалтер ОСББ.</p>
+}
+@if (User.IsInRole(OsbbBilling.Web.Security.Roles.Owner))
+{
+    <a asp-controller="OwnerAccounts" asp-action="Details" asp-route-id="@Model.Account.AccountId">До мого рахунку</a>
+}
+else
+{
+    <a asp-controller="Accounts" asp-action="Details" asp-route-id="@Model.Account.AccountId">До рахунку</a>
+}
