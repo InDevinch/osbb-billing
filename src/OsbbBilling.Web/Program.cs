@@ -14,6 +14,10 @@ var builder = WebApplication.CreateBuilder(args);
 QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
 builder.Services.AddControllersWithViews(options =>
 {
+    options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(_ => "Вкажіть значення.");
+    options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor((_, _) => "Перевірте формат введеного значення.");
+    options.ModelBindingMessageProvider.SetValueIsInvalidAccessor(_ => "Вкажіть коректне значення.");
+    options.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(_ => "Вкажіть коректне число.");
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
     options.Filters.Add(new ResponseCacheAttribute { NoStore = true, Location = ResponseCacheLocation.None });
 });
@@ -76,6 +80,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
     app.UseHttpsRedirection();
 }
+app.UseStatusCodePagesWithReExecute("/Home/Status", "?code={0}");
 app.UseRouting();
 app.UseAuthentication();
 app.UseRateLimiter();

@@ -5,7 +5,7 @@
 <h1>Зареєструвати оплату</h1>
 <p>Внесіть оплату за платіжним документом. Вона погасить найстаріший борг обраного рахунку; залишок стане авансом.</p>
 <form asp-action="Create" method="post" style="max-width: 650px">
-    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
     <div class="mb-3">
         <label asp-for="AccountId" class="form-label"></label>
         <select asp-for="AccountId" asp-items="Model.Accounts" class="form-select"><option value="">Оберіть рахунок</option></select>

@@ -6,10 +6,10 @@
 <p>Розрахунок охопить усі активні послуги ОСББ за обраний місяць.</p>
 <p>Перевірте рахунки, тарифи та показання лічильників. Уже проведені нарахування збережуться; повторний запуск не створює дублікатів.</p>
 <form asp-action="Generate" method="post" style="max-width: 580px">
-    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
     <div class="mb-3">
         <label asp-for="Period" class="form-label"></label>
-        <input asp-for="Period" class="form-control" required />
+        <input asp-for="Period" data-month-start="true" class="form-control" required />
         <span asp-validation-for="Period" class="text-danger"></span>
     </div>
     <button class="btn btn-primary" type="submit">Виконати нарахування</button>

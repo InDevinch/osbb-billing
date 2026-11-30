@@ -15,7 +15,7 @@ else
 {
     <p class="text-secondary">Попередній рахунок діятиме до обраного місяця, а з першого числа цього місяця діятиме новий. Нарахування, оплати, борг і аванс залишаться на попередньому рахунку.</p>
     <form asp-action="ChangePayer" asp-route-id="@account.AccountId" method="post" style="max-width: 680px">
-        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <div asp-validation-summary="All" class="text-danger" role="alert"></div>
         <div class="mb-3">
             <label asp-for="OwnerId" class="form-label"></label>
             <select asp-for="OwnerId" asp-items="Model.Owners" class="form-select"><option value="">Оберіть нового платника</option></select>
@@ -28,7 +28,7 @@ else
         </div>
         <div class="mb-3">
             <label asp-for="ValidFrom" class="form-label"></label>
-            <input asp-for="ValidFrom" class="form-control" required />
+            <input asp-for="ValidFrom" data-month-start="true" class="form-control" required />
             <span asp-validation-for="ValidFrom" class="text-danger"></span>
         </div>
         <button class="btn btn-primary" type="submit">Змінити платника</button>

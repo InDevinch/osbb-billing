@@ -1,0 +1,8 @@
+@model StatusPageViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+<h1>@Model.Title</h1>
+<p>@Model.Message</p>
+<p class="text-secondary">Код відповіді: @Model.StatusCode</p>
+<a class="btn btn-primary" asp-controller="Workspace" asp-action="Index">До мого кабінету</a>

@@ -11,7 +11,7 @@
 else
 {
     <form asp-action="Create" method="post" style="max-width: 680px">
-        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <div asp-validation-summary="All" class="text-danger" role="alert"></div>
         <div class="mb-3">
             <label asp-for="PremiseServiceId" class="form-label"></label>
             <select asp-for="PremiseServiceId" asp-items="Model.Assignments" class="form-select"><option value="">Оберіть послугу приміщення</option></select>
@@ -24,12 +24,12 @@ else
         </div>
         <div class="mb-3">
             <label asp-for="InstalledOn" class="form-label"></label>
-            <input asp-for="InstalledOn" class="form-control" required />
+            <input asp-for="InstalledOn" data-month-start="true" class="form-control" required />
             <span asp-validation-for="InstalledOn" class="text-danger"></span>
         </div>
         <div class="mb-3">
             <label asp-for="RemovedOn" class="form-label"></label>
-            <input asp-for="RemovedOn" class="form-control" />
+            <input asp-for="RemovedOn" data-month-start="true" class="form-control" />
             <span asp-validation-for="RemovedOn" class="text-danger"></span>
         </div>
         <div class="mb-3">

@@ -4,3 +4,38 @@ main { min-height: 70vh; }
 h1 { max-width: 850px; margin-bottom: 1rem; }
 a { text-underline-offset: 3px; }
 .btn:focus-visible, a:focus-visible { outline: 3px solid #164fbd; outline-offset: 3px; }
+.app-header { background: #fff; }
+.app-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-top: 1rem; padding-bottom: 1rem; }
+.nav-identity { margin-left: auto; min-width: 0; overflow-wrap: anywhere; }
+.workspace-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.nav-group { position: relative; }
+.nav-group summary { cursor: pointer; padding: .5rem .25rem; border-radius: .25rem; }
+.nav-group summary:hover, .nav-links a:hover { background: #edf2fa; }
+.nav-group summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #164fbd; outline-offset: 3px; }
+.nav-links { position: absolute; z-index: 20; min-width: 14rem; display: grid; gap: .125rem; padding: .5rem; background: #fff; border: 1px solid #b8c4d6; border-radius: .375rem; }
+.nav-links a { padding: .5rem; border-radius: .25rem; }
+.nav-links a[aria-current="page"] { font-weight: 600; background: #edf2fa; }
+.skip-link { position: absolute; top: -5rem; left: 1rem; z-index: 100; padding: .75rem; background: #fff; }
+.skip-link:focus { top: .5rem; }
+.input-validation-error { border-color: #b02a37; }
+.validation-summary-valid { display: none; }
+.validation-summary-errors { margin-bottom: 1.25rem; padding: 1rem; border: 1px solid #b02a37; border-radius: .375rem; background: #fff4f4; }
+.validation-summary-errors ul { margin-bottom: 0; padding-left: 1.25rem; }
+.field-validation-error { display: block; margin-top: .25rem; }
+.validation-summary-errors.text-danger, .field-validation-error.text-danger { color: #842029 !important; }
+.form-control, .form-select, button, summary { touch-action: manipulation; }
+.table { background: #fff; }
+.table td, .table th { vertical-align: middle; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.table-responsive { margin-bottom: 1rem; }
+::selection { background: #c9ddff; color: #172b4d; }
+input, textarea { caret-color: #164fbd; }
+@media (max-width: 767px) {
+    .app-nav { gap: .5rem 1rem; }
+    .app-nav .navbar-brand { width: 100%; }
+    .nav-group { flex: 1 1 100%; }
+    .nav-links { position: static; min-width: 0; }
+    .nav-identity { margin-left: 0; flex: 1; }
+    h1 { font-size: 1.75rem; overflow-wrap: anywhere; }
+    .btn, .form-control, .form-select, summary { min-height: 44px; }
+    .table { min-width: 600px; }
+}

@@ -11,9 +11,9 @@
 else
 {
     <form asp-action="Remove" asp-route-id="@Model.CurrentMeter.MeterId" method="post" style="max-width: 680px">
-        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <div asp-validation-summary="All" class="text-danger" role="alert"></div>
         <label asp-for="RemovedOn" class="form-label"></label>
-        <input asp-for="RemovedOn" class="form-control" required />
+        <input asp-for="RemovedOn" data-month-start="true" class="form-control" required />
         <span asp-validation-for="RemovedOn" class="text-danger"></span>
         <p class="form-text">Із зазначеного місяця лічильник не працюватиме. Показання та нарахування збережуться.</p>
         <button class="btn btn-primary" type="submit">Завершити роботу</button>

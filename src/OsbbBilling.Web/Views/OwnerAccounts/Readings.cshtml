@@ -7,7 +7,7 @@
 <p class="text-secondary">Показання лічильників приміщення лише за місяці дії цього рахунку.</p>
 <form asp-action="Readings" asp-route-id="@Model.Account.AccountId" method="get" class="row g-2 mb-3">
     <div class="col-sm-6 col-md-4">
-        <label asp-for="Period" class="form-label">Місяць — перше число</label><input asp-for="Period" class="form-control" />
+        <label asp-for="Period" class="form-label">Місяць</label><input asp-for="Period" data-month-start="true" class="form-control" />
         <span asp-validation-for="Period" class="text-danger"></span>
     </div>
     <div class="col-sm-6 d-flex align-items-end gap-2">

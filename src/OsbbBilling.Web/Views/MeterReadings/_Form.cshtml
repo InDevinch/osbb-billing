@@ -1,14 +1,14 @@
 @model MeterReadingFormViewModel
 <p>Лічильник <strong>@Model.CurrentMeter.SerialNumber</strong> · @Model.CurrentMeter.PremiseService.Service.Name</p>
-<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
 <input asp-for="MeterId" type="hidden" />
 @if (Model.CurrentReading is null)
 {
     <div class="mb-3">
         <label asp-for="Period" class="form-label"></label>
-        <input asp-for="Period" class="form-control" required />
+        <input asp-for="Period" data-month-start="true" class="form-control" required />
         <span asp-validation-for="Period" class="text-danger"></span>
-        <p class="form-text">Оберіть перше число місяця, за який вносите показання.</p>
+        <p class="form-text">Оберіть місяць, за який вносите показання.</p>
     </div>
 }
 else

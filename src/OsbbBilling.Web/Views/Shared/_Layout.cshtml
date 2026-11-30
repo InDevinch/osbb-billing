@@ -10,40 +10,64 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    <header class="border-bottom mb-4">
-        <nav class="container d-flex flex-wrap align-items-center gap-3 py-3" aria-label="Головна навігація">
+    <a class="skip-link" href="#main-content">Перейти до вмісту</a>
+    <header class="border-bottom mb-4 app-header">
+        <nav class="container app-nav" aria-label="Головна навігація">
             <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">ОСББ · Облік послуг</a>
             @if (User.Identity?.IsAuthenticated == true)
             {
                 <a asp-controller="Workspace" asp-action="Index">Мій кабінет</a>
                 @if (User.IsInRole(Roles.Accountant) || User.IsInRole(Roles.Chairperson))
                 {
-                    <a asp-controller="Owners" asp-action="Index">Власники</a>
-                    <a asp-controller="Buildings" asp-action="Index">Будинки</a>
-                    <a asp-controller="Premises" asp-action="Index">Приміщення</a>
-                    <a asp-controller="Accounts" asp-action="Index">Рахунки</a>
-                    <a asp-controller="Services" asp-action="Index">Послуги</a>
-                    <a asp-controller="Tariffs" asp-action="Index">Тарифи</a>
-                    <a asp-controller="Meters" asp-action="Index">Лічильники</a>
-                    <a asp-controller="Charges" asp-action="Index">Нарахування</a>
-                    <a asp-controller="Payments" asp-action="Index">Оплати</a>
-                    <a asp-controller="Balances" asp-action="Index">Баланси</a>
-                    <a asp-controller="Overview" asp-action="Index">Огляд</a>
-                    <a asp-controller="Overview" asp-action="Debtors">Боржники</a>
+                    <details class="nav-group">
+                        <summary>Довідники</summary>
+                        <div class="nav-links">
+                            <a asp-controller="Owners" asp-action="Index">Власники</a>
+                            <a asp-controller="Buildings" asp-action="Index">Будинки</a>
+                            <a asp-controller="Premises" asp-action="Index">Приміщення</a>
+                            <a asp-controller="Accounts" asp-action="Index">Рахунки</a>
+                            <a asp-controller="Services" asp-action="Index">Послуги</a>
+                            <a asp-controller="Tariffs" asp-action="Index">Тарифи</a>
+                            <a asp-controller="PremiseServices" asp-action="Index">Послуги приміщень</a>
+                        </div>
+                    </details>
+                    <details class="nav-group">
+                        <summary>Облік</summary>
+                        <div class="nav-links">
+                            <a asp-controller="Meters" asp-action="Index">Лічильники</a>
+                            <a asp-controller="Charges" asp-action="Index">Нарахування</a>
+                            <a asp-controller="Payments" asp-action="Index">Оплати</a>
+                            @if (Environment.IsDevelopment() && User.IsInRole(Roles.Accountant))
+                            {
+                                <a asp-controller="Development" asp-action="Database">Перевірка БД</a>
+                            }
+                        </div>
+                    </details>
+                    <details class="nav-group">
+                        <summary>Фінанси</summary>
+                        <div class="nav-links">
+                            <a asp-controller="Balances" asp-action="Index">Баланси</a>
+                            <a asp-controller="Overview" asp-action="Index">Огляд</a>
+                            <a asp-controller="Overview" asp-action="Debtors">Боржники</a>
+                        </div>
+                    </details>
                 }
-                @if (Environment.IsDevelopment() && User.IsInRole(Roles.Accountant))
-                {
-                    <a asp-controller="Development" asp-action="Database">Перевірка БД</a>
-                }
-                <span class="ms-auto">@User.Identity.Name</span>
+                <span class="nav-identity">@User.Identity.Name <span class="text-secondary">· @Roles.DisplayName(User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)</span></span>
                 <form asp-controller="Account" asp-action="Logout" method="post">
                     <button class="btn btn-outline-secondary btn-sm" type="submit">Вийти</button>
                 </form>
             }
         </nav>
     </header>
-    <main class="container pb-5">@RenderBody()</main>
+    <main id="main-content" class="container pb-5" tabindex="-1">
+        @if (Context.Request.Method == "GET" && !ViewData.ModelState.IsValid)
+        {
+            <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+        }
+        @RenderBody()
+    </main>
     <footer class="container border-top py-3 text-secondary">Навчальний проєкт · ОСББ</footer>
+    <script src="~/js/site.js" asp-append-version="true" defer></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -12,7 +12,7 @@
 else
 {
     <form asp-action="Create" method="post" style="max-width: 680px">
-        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <div asp-validation-summary="All" class="text-danger" role="alert"></div>
         <div class="mb-3">
             <label asp-for="AccountNumber" class="form-label"></label>
             <input asp-for="AccountNumber" class="form-control" maxlength="30" required />
@@ -30,16 +30,16 @@ else
         </div>
         <div class="mb-3">
             <label asp-for="ValidFrom" class="form-label"></label>
-            <input asp-for="ValidFrom" class="form-control" required />
+            <input asp-for="ValidFrom" data-month-start="true" class="form-control" required />
             <span asp-validation-for="ValidFrom" class="text-danger"></span>
         </div>
         <div class="mb-3">
             <label asp-for="ValidTo" class="form-label"></label>
-            <input asp-for="ValidTo" class="form-control" />
+            <input asp-for="ValidTo" data-month-start="true" class="form-control" />
             <span asp-validation-for="ValidTo" class="text-danger"></span>
-            <p class="form-text">Перше число місяця, з якого рахунок уже не діє. Залиште порожнім, якщо завершення ще не визначене.</p>
+            <p class="form-text">Місяць, з якого рахунок уже не діє. Залиште порожнім, якщо завершення ще не визначене.</p>
         </div>
-        <p class="text-secondary">Дати мають бути першими числами місяців. Для одного приміщення періоди рахунків не можуть перетинатися.</p>
+        <p class="text-secondary">Для одного приміщення періоди рахунків не можуть перетинатися.</p>
         <button class="btn btn-primary" type="submit">Відкрити рахунок</button>
         <a class="btn btn-outline-secondary" asp-action="Index">Скасувати</a>
     </form>
