@@ -10,6 +10,10 @@ public class UserCookieEvents(OsbbDbContext database) : CookieAuthenticationEven
 {
     public override async Task ValidatePrincipal(CookieValidatePrincipalContext context)
     {
+        // Вихід лише очищає підписану cookie; POST і CSRF перевіряються контролером.
+        if (HttpMethods.IsPost(context.Request.Method)
+            && string.Equals(context.Request.Path.Value, "/Account/Logout", StringComparison.OrdinalIgnoreCase))
+            return;
         var principal = context.Principal!;
         var validId = int.TryParse(principal.FindFirstValue(ClaimTypes.NameIdentifier), out var userId);
         var user = validId

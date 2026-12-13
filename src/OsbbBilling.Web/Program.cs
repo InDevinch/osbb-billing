@@ -8,6 +8,8 @@ using OsbbBilling.Web.Data;
 using OsbbBilling.Web.Models.Entities;
 using OsbbBilling.Web.Security;
 using OsbbBilling.Web.Services;
+using OsbbBilling.Web.Middleware;
+using Microsoft.Data.SqlClient;
 using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -34,7 +36,18 @@ builder.Services.AddScoped<FinancialOverviewService>();
 builder.Services.AddScoped<InvoiceService>();
 builder.Services.AddSingleton<InvoicePdfService>();
 builder.Services.AddDbContext<OsbbDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("OsbbBilling")));
+{
+    var connectionString = builder.Configuration.GetConnectionString("OsbbBilling");
+    if (!string.IsNullOrWhiteSpace(connectionString))
+    {
+        var settings = new SqlConnectionStringBuilder(connectionString)
+        {
+            ApplicationName = "OsbbBilling", ConnectTimeout = 5
+        };
+        connectionString = settings.ConnectionString;
+    }
+    options.UseSqlServer(connectionString);
+});
 builder.Services.AddScoped<IPasswordHasher<AppUser>, PasswordHasher<AppUser>>();
 builder.Services.AddScoped<UserCookieEvents>();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -80,6 +93,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
     app.UseHttpsRedirection();
 }
+app.UseMiddleware<DatabaseAvailabilityMiddleware>();
 app.UseStatusCodePagesWithReExecute("/Home/Status", "?code={0}");
 app.UseRouting();
 app.UseAuthentication();

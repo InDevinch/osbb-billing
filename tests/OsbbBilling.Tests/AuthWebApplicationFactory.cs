@@ -13,7 +13,7 @@ using OsbbBilling.Web.Security;
 
 namespace OsbbBilling.Tests;
 
-internal sealed class AuthWebApplicationFactory(string environment = "Development")
+internal sealed class AuthWebApplicationFactory(string environment = "Development", Action<IServiceCollection>? configure = null)
     : WebApplicationFactory<Program>
 {
     public const string Password = "TestPassword2026!";
@@ -29,6 +29,7 @@ internal sealed class AuthWebApplicationFactory(string environment = "Developmen
             // Транзакції перевіряються окремо на SQL Server; тут перевіряємо HTTP та бізнес-правила.
             services.AddDbContext<OsbbDbContext>(options => options.UseInMemoryDatabase(databaseName)
                 .ConfigureWarnings(warnings => warnings.Ignore(InMemoryEventId.TransactionIgnoredWarning)));
+            configure?.Invoke(services);
         });
     }
 
