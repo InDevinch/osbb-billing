@@ -13,21 +13,26 @@ namespace OsbbBilling.Web.Controllers;
 
 [Authorize(Roles = Roles.Accountant + "," + Roles.Chairperson)]
 public class ChargesController(OsbbDbContext database, ChargeGenerationService generator,
-    ILogger<ChargesController> logger) : Controller
+    ILogger<ChargesController> logger, ChargeQueryService chargeQuery) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index(DateOnly? period, int? accountId, int? buildingId,
-        string? search, int page = 1, CancellationToken cancellationToken = default)
+        string? search, int page = 1, int? premiseId = null, int? serviceId = null,
+        string? paymentStatus = null, CancellationToken cancellationToken = default)
     {
         if (accountId.HasValue && !await database.Accounts.AnyAsync(x => x.AccountId == accountId, cancellationToken)) return NotFound();
         if (buildingId.HasValue && !await database.Buildings.AnyAsync(x => x.BuildingId == buildingId, cancellationToken)) return NotFound();
+        if (premiseId.HasValue && !await database.Premises.AnyAsync(x => x.PremiseId == premiseId, cancellationToken)) return NotFound();
+        if (serviceId.HasValue && !await database.Services.AnyAsync(x => x.ServiceId == serviceId, cancellationToken)) return NotFound();
         if (period.HasValue && period.Value.Day != 1)
             ModelState.AddModelError(nameof(ChargeListViewModel.Period), "Оберіть перше число місяця.");
-        var query = database.Charges.AsNoTracking();
+        var filters = new ChargeFilters { FromPeriod = period, ToPeriod = period, BuildingId = buildingId,
+            PremiseId = premiseId, ServiceId = serviceId, PaymentStatus = paymentStatus };
+        if (!string.IsNullOrEmpty(paymentStatus) && !ChargeFilters.PaymentStatuses.Any(x => x.Value == paymentStatus))
+            ModelState.AddModelError(nameof(ChargeListViewModel.PaymentStatus), "Оберіть стан оплати зі списку.");
+        var query = chargeQuery.Query(filters);
         if (!ModelState.IsValid) query = query.Where(x => false);
-        if (period.HasValue) query = query.Where(x => x.Period == period);
         if (accountId.HasValue) query = query.Where(x => x.AccountId == accountId);
-        if (buildingId.HasValue) query = query.Where(x => x.Account.Premise.BuildingId == buildingId);
         search = search?.Trim();
         if (!string.IsNullOrEmpty(search))
             query = query.Where(x => x.Account.AccountNumber.Contains(search)
@@ -47,7 +52,12 @@ public class ChargesController(OsbbDbContext database, ChargeGenerationService g
                 .Select(x => new SelectListItem(x.AccountNumber, x.AccountId.ToString())).ToListAsync(cancellationToken),
             Buildings = await database.Buildings.AsNoTracking().OrderBy(x => x.Address)
                 .Select(x => new SelectListItem(x.Address, x.BuildingId.ToString())).ToListAsync(cancellationToken),
+            Services = await database.Services.AsNoTracking().OrderBy(x => x.Name)
+                .Select(x => new SelectListItem(x.Name, x.ServiceId.ToString())).ToListAsync(cancellationToken),
+            Premises = await database.Premises.AsNoTracking().OrderBy(x => x.Building.Address).ThenBy(x => x.Number)
+                .Select(x => new SelectListItem(x.Building.Address + " · " + x.Number, x.PremiseId.ToString())).ToListAsync(cancellationToken),
             Period = period, AccountId = accountId, BuildingId = buildingId, Search = search,
+            PremiseId = premiseId, ServiceId = serviceId, PaymentStatus = paymentStatus,
             Page = page, TotalPages = totalPages, TotalCount = count, TotalAmount = total
         });
     }

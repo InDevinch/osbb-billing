@@ -11,7 +11,7 @@ namespace OsbbBilling.Web.Controllers;
 
 [Authorize(Roles = Roles.Accountant + "," + Roles.Chairperson)]
 public class OverviewController(OsbbDbContext database, FinancialOverviewService overview,
-    AccountBalanceService balances) : Controller
+    ChargeQueryService charges) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index(int? buildingId, CancellationToken cancellationToken)
@@ -24,13 +24,17 @@ public class OverviewController(OsbbDbContext database, FinancialOverviewService
 
     [HttpGet]
     public async Task<IActionResult> Debtors(int? buildingId, string? search, decimal? minimumDebt, int page = 1,
+        DateOnly? fromPeriod = null, DateOnly? toPeriod = null, int? serviceId = null,
         CancellationToken cancellationToken = default)
     {
         if (buildingId.HasValue && !await database.Buildings.AnyAsync(x => x.BuildingId == buildingId, cancellationToken))
             return NotFound();
         ValidateMinimumDebt(minimumDebt);
+        var filters = new ChargeFilters { BuildingId = buildingId, FromPeriod = fromPeriod, ToPeriod = toPeriod, ServiceId = serviceId };
+        TryValidateModel(filters);
+        if (serviceId.HasValue && !await database.Services.AnyAsync(x => x.ServiceId == serviceId, cancellationToken)) return NotFound();
         search = search?.Trim();
-        var rows = ModelState.IsValid ? await DebtorsAsync(buildingId, search, minimumDebt, cancellationToken) : [];
+        var rows = ModelState.IsValid ? await DebtorsAsync(filters, search, minimumDebt, cancellationToken) : [];
         var totalPages = Math.Max(1, (int)Math.Ceiling(rows.Count / 20.0));
         page = Math.Clamp(page, 1, totalPages);
         return View(new DebtorListViewModel
@@ -39,27 +43,32 @@ public class OverviewController(OsbbDbContext database, FinancialOverviewService
             Buildings = await database.Buildings.AsNoTracking().OrderBy(x => x.Address)
                 .Select(x => new SelectListItem(x.Address, x.BuildingId.ToString())).ToListAsync(cancellationToken),
             BuildingId = buildingId, Search = search, MinimumDebt = minimumDebt,
+            FromPeriod = fromPeriod, ToPeriod = toPeriod, ServiceId = serviceId,
+            Services = await database.Services.AsNoTracking().OrderBy(x => x.Name)
+                .Select(x => new SelectListItem(x.Name, x.ServiceId.ToString())).ToListAsync(cancellationToken),
             Page = page, TotalPages = totalPages, TotalCount = rows.Count, TotalDebt = rows.Sum(x => x.DebtAmount)
         });
     }
 
     [HttpGet]
     public async Task<IActionResult> ExportDebtors(int? buildingId, string? search, decimal? minimumDebt,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken, DateOnly? fromPeriod = null, DateOnly? toPeriod = null, int? serviceId = null)
     {
         ValidateMinimumDebt(minimumDebt);
+        var filters = new ChargeFilters { BuildingId = buildingId, FromPeriod = fromPeriod, ToPeriod = toPeriod, ServiceId = serviceId };
+        TryValidateModel(filters);
         if (!ModelState.IsValid) return BadRequest("Некоректні фільтри експорту.");
         if (buildingId.HasValue && !await database.Buildings.AnyAsync(x => x.BuildingId == buildingId, cancellationToken))
             return NotFound();
-        var rows = await DebtorsAsync(buildingId, search?.Trim(), minimumDebt, cancellationToken);
+        if (serviceId.HasValue && !await database.Services.AnyAsync(x => x.ServiceId == serviceId, cancellationToken)) return NotFound();
+        var rows = await DebtorsAsync(filters, search?.Trim(), minimumDebt, cancellationToken);
         return File(CsvExportService.Debtors(rows), "text/csv; charset=utf-8", "debtors.csv");
     }
 
-    private Task<List<AccountBalanceViewModel>> DebtorsAsync(int? buildingId, string? search,
+    private Task<List<AccountBalanceViewModel>> DebtorsAsync(ChargeFilters filters, string? search,
         decimal? minimumDebt, CancellationToken cancellationToken)
     {
-        var query = balances.Query().Where(x => x.DebtAmount > 0);
-        if (buildingId.HasValue) query = query.Where(x => x.BuildingId == buildingId);
+        var query = charges.Debtors(filters);
         if (minimumDebt.HasValue) query = query.Where(x => x.DebtAmount >= minimumDebt);
         if (!string.IsNullOrEmpty(search))
             query = query.Where(x => x.AccountNumber.Contains(search) || x.OwnerName.Contains(search)

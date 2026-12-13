@@ -35,6 +35,9 @@ builder.Services.AddScoped<AccountBalanceService>();
 builder.Services.AddScoped<FinancialOverviewService>();
 builder.Services.AddScoped<InvoiceService>();
 builder.Services.AddSingleton<InvoicePdfService>();
+builder.Services.AddScoped<ChargeQueryService>();
+builder.Services.AddScoped<FinancialReportService>();
+builder.Services.AddSingleton<ReportExportService>();
 builder.Services.AddDbContext<OsbbDbContext>(options =>
 {
     var connectionString = builder.Configuration.GetConnectionString("OsbbBilling");

@@ -2,11 +2,11 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace OsbbBilling.Web.Models;
 
-public class DebtorListViewModel
+public class DebtorListViewModel : ChargeFilters
 {
     public IReadOnlyList<AccountBalanceViewModel> Debtors { get; init; } = [];
     public IReadOnlyList<SelectListItem> Buildings { get; init; } = [];
-    public int? BuildingId { get; init; }
+    public IReadOnlyList<SelectListItem> Services { get; init; } = [];
     public string? Search { get; init; }
     public decimal? MinimumDebt { get; init; }
     public int Page { get; init; }

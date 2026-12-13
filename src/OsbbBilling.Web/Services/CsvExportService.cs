@@ -36,4 +36,15 @@ public static class CsvExportService
             csv.AppendJoin(';', Text(x.AccountNumber), Text(x.OwnerName), Text(x.Address), Text(x.PremiseNumber), Money(x.DebtAmount)).Append("\r\n");
         return Encode(csv);
     }
+
+    public static byte[] Report(IEnumerable<ServiceReportRow> rows)
+    {
+        var csv = new StringBuilder();
+        csv.AppendJoin(';', new[] { "Послуга", "Одиниця", "Рахунків", "Нарахувань", "Кількість", "Нараховано, грн", "Погашено, грн", "Залишок, грн" }.Select(Text)).Append("\r\n");
+        foreach (var row in rows)
+            csv.AppendJoin(';', Text(row.ServiceName), Text(row.Unit), Quote(row.AccountCount.ToString()),
+                Quote(row.ChargeCount.ToString()), Quote(row.Quantity.ToString("0.###", CultureInfo.GetCultureInfo("uk-UA"))),
+                Money(row.Charged), Money(row.Settled), Money(row.Debt)).Append("\r\n");
+        return Encode(csv);
+    }
 }

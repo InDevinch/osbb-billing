@@ -1,0 +1,80 @@
+@model FinancialReportViewModel
+@{
+    ViewData["Title"] = "Звіт за послугами";
+    var filters = new Dictionary<string, string>
+    {
+        ["fromPeriod"] = Model.FromPeriod?.ToString("yyyy-MM-dd") ?? "",
+        ["toPeriod"] = Model.ToPeriod?.ToString("yyyy-MM-dd") ?? "",
+        ["buildingId"] = Model.BuildingId?.ToString() ?? "",
+        ["premiseId"] = Model.PremiseId?.ToString() ?? "",
+        ["serviceId"] = Model.ServiceId?.ToString() ?? "",
+        ["paymentStatus"] = Model.PaymentStatus ?? ""
+    };
+}
+<h1>Звіт за послугами</h1>
+<p class="text-secondary">Оберіть місяці нарахувань. Погашення й залишок показано на момент перегляду з урахуванням усіх оплат цих нарахувань. Це не архівний баланс на минулу дату.</p>
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <label asp-for="FromPeriod" class="form-label">Початковий місяць</label>
+        <input asp-for="FromPeriod" data-month-start="true" class="form-control" />
+        <span asp-validation-for="FromPeriod" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="ToPeriod" class="form-label">Кінцевий місяць</label>
+        <input asp-for="ToPeriod" data-month-start="true" class="form-control" />
+        <span asp-validation-for="ToPeriod" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="BuildingId" class="form-label">Будинок</label>
+        <select asp-for="BuildingId" asp-items="Model.Buildings" class="form-select"><option value="">Усі будинки</option></select>
+        <span asp-validation-for="BuildingId" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="PremiseId" class="form-label">Приміщення</label>
+        <select asp-for="PremiseId" asp-items="Model.Premises" class="form-select"><option value="">Усі приміщення</option></select>
+        <span asp-validation-for="PremiseId" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="ServiceId" class="form-label">Послуга</label>
+        <select asp-for="ServiceId" asp-items="Model.Services" class="form-select"><option value="">Усі послуги</option></select>
+        <span asp-validation-for="ServiceId" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="PaymentStatus" class="form-label">Стан оплати</label>
+        <select asp-for="PaymentStatus" asp-items="ChargeFilters.PaymentStatuses" class="form-select"><option value="">Усі стани</option></select>
+        <span asp-validation-for="PaymentStatus" class="text-danger"></span>
+    </div>
+    <div class="col-12 d-flex gap-2">
+        <button class="btn btn-outline-primary" type="submit">Показати</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Скинути</a>
+    </div>
+</form>
+@if (ViewData.ModelState.IsValid)
+{
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <a class="btn btn-primary" asp-action="Pdf" asp-all-route-data="filters">Завантажити PDF</a>
+        <a class="btn btn-outline-primary" asp-action="Excel" asp-all-route-data="filters">Завантажити Excel</a>
+        <a class="btn btn-outline-primary" asp-action="Csv" asp-all-route-data="filters">Завантажити CSV</a>
+    </div>
+}
+<p>Місяці нарахувань: @Model.PeriodLabel</p>
+@if (Model.Rows.Count == 0)
+{
+    <p>Нарахувань за обраними умовами не знайдено.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th scope="col">Послуга</th><th scope="col">Рахунків</th><th scope="col">Нарахувань</th><th scope="col">Кількість</th><th scope="col">Нараховано, грн</th><th scope="col">Погашено, грн</th><th scope="col">Залишок, грн</th></tr></thead>
+            <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                <tr><td>@row.ServiceName</td><td>@row.AccountCount</td><td>@row.ChargeCount</td><td>@row.Quantity.ToString("0.###") @row.Unit</td><td>@row.Charged.ToString("0.00")</td><td>@row.Settled.ToString("0.00")</td><td>@row.Debt.ToString("0.00")</td></tr>
+            }
+            </tbody>
+            <tfoot><tr><th scope="row" colspan="4">Разом</th><td>@Model.TotalCharged.ToString("0.00")</td><td>@Model.TotalSettled.ToString("0.00")</td><td>@Model.TotalDebt.ToString("0.00")</td></tr></tfoot>
+        </table>
+    </div>
+}
+<p class="text-secondary">Сформовано: @Model.GeneratedAtUtc.ToString("dd.MM.yyyy HH:mm") UTC</p>

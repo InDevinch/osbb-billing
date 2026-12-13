@@ -24,6 +24,7 @@
     <dt class="col-sm-4">Рахунків з авансом</dt><dd class="col-sm-8">@Model.CreditAccountCount</dd>
 </dl>
 <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-primary" asp-controller="Reports" asp-action="Index" asp-route-buildingId="@Model.BuildingId">Звіт за періодом і послугами</a>
     <a class="btn btn-primary" asp-controller="Overview" asp-action="Debtors" asp-route-buildingId="@Model.BuildingId">Переглянути боржників</a>
     <a class="btn btn-outline-primary" asp-controller="Balances" asp-action="Index" asp-route-buildingId="@Model.BuildingId">Баланси рахунків</a>
     <a class="btn btn-outline-primary" asp-controller="Accounts" asp-action="Index">Особові рахунки</a>
