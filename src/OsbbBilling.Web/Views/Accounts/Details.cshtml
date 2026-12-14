@@ -15,7 +15,7 @@
     <dt class="col-sm-3">Приміщення</dt><dd class="col-sm-9"><a asp-controller="Premises" asp-action="Details" asp-route-id="@account.PremiseId">@account.Premise.Number</a></dd>
     <dt class="col-sm-3">Діє з</dt><dd class="col-sm-9">@account.ValidFrom.ToString("dd.MM.yyyy")</dd>
     <dt class="col-sm-3">Діє до, не включно</dt><dd class="col-sm-9">@(account.ValidTo?.ToString("dd.MM.yyyy") ?? "Не визначено")</dd>
-    <dt class="col-sm-3">Стан</dt><dd class="col-sm-9">@AccountStatuses.DisplayName(account)</dd>
+    <dt class="col-sm-3">Стан</dt><dd class="col-sm-9">@ReferenceData.AccountStatus(account)</dd>
     <dt class="col-sm-3">Нарахувань</dt><dd class="col-sm-9">@Model.ChargeCount</dd>
     <dt class="col-sm-3">Оплат</dt><dd class="col-sm-9">@Model.PaymentCount</dd>
 </dl>

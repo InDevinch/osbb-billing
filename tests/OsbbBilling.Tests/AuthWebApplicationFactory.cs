@@ -7,13 +7,15 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Configuration;
 using OsbbBilling.Web.Data;
 using OsbbBilling.Web.Models.Entities;
 using OsbbBilling.Web.Security;
 
 namespace OsbbBilling.Tests;
 
-internal sealed class AuthWebApplicationFactory(string environment = "Development", Action<IServiceCollection>? configure = null)
+internal sealed class AuthWebApplicationFactory(string environment = "Development", Action<IServiceCollection>? configure = null,
+    Action<IConfigurationBuilder>? configuration = null)
     : WebApplicationFactory<Program>
 {
     public const string Password = "TestPassword2026!";
@@ -22,6 +24,8 @@ internal sealed class AuthWebApplicationFactory(string environment = "Developmen
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment(environment);
+        if (configuration is not null)
+            builder.ConfigureAppConfiguration((_, config) => configuration(config));
         builder.ConfigureTestServices(services =>
         {
             services.RemoveAll<DbContextOptions<OsbbDbContext>>();

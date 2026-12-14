@@ -1,7 +1,7 @@
 @using OsbbBilling.Web.Security
 @using System.Security.Claims
 @{
-    var roleName = Roles.DisplayName(User.FindFirstValue(ClaimTypes.Role));
+    var roleName = ReferenceData.Role(User.FindFirstValue(ClaimTypes.Role));
     ViewData["Title"] = roleName;
 }
 <h1>Кабінет: @roleName</h1>

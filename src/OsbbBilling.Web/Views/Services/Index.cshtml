@@ -34,7 +34,7 @@ else
             @foreach (var service in Model.Services)
             {
                 <tr>
-                    <td>@service.Name</td><td>@service.Unit</td><td>@CalculationMethods.DisplayName(service.CalculationMethod)</td>
+                    <td>@service.Name</td><td>@service.Unit</td><td>@ReferenceData.CalculationMethod(service.CalculationMethod)</td>
                     <td class="text-nowrap">
                         <a asp-controller="Tariffs" asp-action="Index" asp-route-serviceId="@service.ServiceId">Тарифи</a>
                         <a class="ms-2" asp-controller="PremiseServices" asp-action="Index" asp-route-serviceId="@service.ServiceId">Підключення</a>

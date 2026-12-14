@@ -2,12 +2,8 @@ namespace OsbbBilling.Web.Models;
 
 public static class CalculationMethods
 {
-    public static string DisplayName(string method) => method switch
-    {
-        "Area" => "За площею",
-        "Residents" => "За кількістю мешканців",
-        "Meter" => "За лічильником",
-        "Fixed" => "Фіксований",
-        _ => method
-    };
+    public const string Area = "Area";
+    public const string Residents = "Residents";
+    public const string Meter = "Meter";
+    public const string Fixed = "Fixed";
 }

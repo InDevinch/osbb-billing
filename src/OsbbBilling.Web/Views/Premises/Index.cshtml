@@ -38,7 +38,7 @@ else
                 <tr>
                     <td>@premise.Building.Address</td>
                     <td><a asp-action="Details" asp-route-id="@premise.PremiseId">@premise.Number</a></td>
-                    <td>@PremiseKinds.DisplayName(premise.Kind)</td>
+                    <td>@ReferenceData.PremiseKind(premise.Kind)</td>
                     <td>@premise.Area.ToString("0.00")</td><td>@premise.ResidentsCount</td>
                     <td>
                         @if (canEdit)

@@ -21,9 +21,8 @@
     </div>
     <div class="col-md-4">
         <label asp-for="Status" class="visually-hidden">Стан рахунку</label>
-        <select asp-for="Status" class="form-select">
-            <option value="all">Усі стани</option><option value="active">Діє</option>
-            <option value="planned">Запланований</option><option value="closed">Завершений</option>
+        <select asp-for="Status" asp-items="ReferenceData.AccountStatusOptions" class="form-select">
+            <option value="all">Усі стани</option>
         </select>
     </div>
     <div class="col-md-8">
@@ -52,7 +51,7 @@ else
                     <td><a asp-action="Details" asp-route-id="@account.AccountId">@account.AccountNumber</a></td>
                     <td>@account.Owner.FullName</td><td>@account.Premise.Building.Address</td><td>@account.Premise.Number</td>
                     <td>@account.ValidFrom.ToString("dd.MM.yyyy")</td><td>@(account.ValidTo?.ToString("dd.MM.yyyy") ?? "—")</td>
-                    <td>@AccountStatuses.DisplayName(account)</td>
+                    <td>@ReferenceData.AccountStatus(account)</td>
                 </tr>
             }
             </tbody>

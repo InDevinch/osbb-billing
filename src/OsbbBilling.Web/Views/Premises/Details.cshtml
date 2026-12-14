@@ -10,7 +10,7 @@
 <h1>Приміщення @Model.Number</h1>
 <dl class="row">
     <dt class="col-sm-3">Будинок</dt><dd class="col-sm-9">@Model.Building.Address</dd>
-    <dt class="col-sm-3">Тип</dt><dd class="col-sm-9">@PremiseKinds.DisplayName(Model.Kind)</dd>
+    <dt class="col-sm-3">Тип</dt><dd class="col-sm-9">@ReferenceData.PremiseKind(Model.Kind)</dd>
     <dt class="col-sm-3">Площа</dt><dd class="col-sm-9">@Model.Area.ToString("0.00") м²</dd>
     <dt class="col-sm-3">Кількість мешканців</dt><dd class="col-sm-9">@Model.ResidentsCount</dd>
 </dl>

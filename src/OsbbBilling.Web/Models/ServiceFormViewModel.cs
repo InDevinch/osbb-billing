@@ -18,7 +18,7 @@ public class ServiceFormViewModel
     [Required(ErrorMessage = "Оберіть спосіб розрахунку.")]
     [RegularExpression("^(Area|Residents|Meter|Fixed)$", ErrorMessage = "Оберіть коректний спосіб розрахунку.")]
     [Display(Name = "Спосіб розрахунку")]
-    public string CalculationMethod { get; set; } = "Area";
+    public string CalculationMethod { get; set; } = CalculationMethods.Area;
 
     [BindNever]
     public bool HasAssignments { get; set; }

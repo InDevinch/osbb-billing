@@ -13,7 +13,7 @@ namespace OsbbBilling.Web.Controllers;
 
 [Authorize(Roles = Roles.Accountant + "," + Roles.Chairperson)]
 public class PaymentsController(OsbbDbContext database, PaymentRegistrationService registration,
-    ILogger<PaymentsController> logger) : Controller
+    ILogger<PaymentsController> logger, ReferenceDataService referenceData) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index(DateOnly? dateFrom, DateOnly? dateTo, int? accountId, int? buildingId,
@@ -110,7 +110,7 @@ public class PaymentsController(OsbbDbContext database, PaymentRegistrationServi
         var accounts = await database.Accounts.AsNoTracking().Include(x => x.Owner)
             .OrderBy(x => x.AccountNumber).ToListAsync(cancellationToken);
         return accounts.Select(x => new SelectListItem(
-            $"{x.AccountNumber} — {x.Owner.FullName} ({AccountStatuses.DisplayName(x)})", x.AccountId.ToString())).ToList();
+            $"{x.AccountNumber} — {x.Owner.FullName} ({referenceData.AccountStatus(x)})", x.AccountId.ToString())).ToList();
     }
 
     private async Task<PaymentFormViewModel> FillAsync(PaymentFormViewModel model, CancellationToken cancellationToken)

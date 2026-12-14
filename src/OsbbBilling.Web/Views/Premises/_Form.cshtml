@@ -19,10 +19,7 @@
 </div>
 <div class="mb-3">
     <label asp-for="Kind" class="form-label"></label>
-    <select asp-for="Kind" class="form-select">
-        <option value="@PremiseKinds.Apartment">Квартира</option>
-        <option value="@PremiseKinds.Nonres">Нежитлове приміщення</option>
-    </select>
+    <select asp-for="Kind" asp-items="ReferenceData.PremiseKindOptions" class="form-select"></select>
     <span asp-validation-for="Kind" class="text-danger"></span>
 </div>
 <div class="mb-3">

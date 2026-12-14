@@ -53,7 +53,7 @@
                         </div>
                     </details>
                 }
-                <span class="nav-identity">@User.Identity.Name <span class="text-secondary">· @Roles.DisplayName(User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)</span></span>
+                <span class="nav-identity">@User.Identity.Name <span class="text-secondary">· @ReferenceData.Role(User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)</span></span>
                 <form asp-controller="Account" asp-action="Logout" method="post">
                     <button class="btn btn-outline-secondary btn-sm" type="submit">Вийти</button>
                 </form>

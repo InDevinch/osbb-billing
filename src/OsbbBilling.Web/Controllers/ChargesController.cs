@@ -28,7 +28,7 @@ public class ChargesController(OsbbDbContext database, ChargeGenerationService g
             ModelState.AddModelError(nameof(ChargeListViewModel.Period), "Оберіть перше число місяця.");
         var filters = new ChargeFilters { FromPeriod = period, ToPeriod = period, BuildingId = buildingId,
             PremiseId = premiseId, ServiceId = serviceId, PaymentStatus = paymentStatus };
-        if (!string.IsNullOrEmpty(paymentStatus) && !ChargeFilters.PaymentStatuses.Any(x => x.Value == paymentStatus))
+        if (!PaymentStatuses.IsValid(paymentStatus))
             ModelState.AddModelError(nameof(ChargeListViewModel.PaymentStatus), "Оберіть стан оплати зі списку.");
         var query = chargeQuery.Query(filters);
         if (!ModelState.IsValid) query = query.Where(x => false);

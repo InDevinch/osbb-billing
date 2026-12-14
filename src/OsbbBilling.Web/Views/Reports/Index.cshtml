@@ -41,7 +41,7 @@
     </div>
     <div class="col-md-3">
         <label asp-for="PaymentStatus" class="form-label">Стан оплати</label>
-        <select asp-for="PaymentStatus" asp-items="ChargeFilters.PaymentStatuses" class="form-select"><option value="">Усі стани</option></select>
+        <select asp-for="PaymentStatus" asp-items="ReferenceData.PaymentStatusOptions" class="form-select"><option value="">Усі стани</option></select>
         <span asp-validation-for="PaymentStatus" class="text-danger"></span>
     </div>
     <div class="col-12 d-flex gap-2">

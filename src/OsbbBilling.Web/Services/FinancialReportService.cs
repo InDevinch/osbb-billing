@@ -5,10 +5,12 @@ using OsbbBilling.Web.Models;
 
 namespace OsbbBilling.Web.Services;
 
-public class FinancialReportService(OsbbDbContext database, ChargeQueryService charges)
+public class FinancialReportService(OsbbDbContext database, ChargeQueryService charges, ReferenceDataService referenceData)
 {
     public async Task LoadOptionsAsync(FinancialReportViewModel model, CancellationToken cancellationToken)
     {
+        model.PaymentStatusLabel = string.IsNullOrEmpty(model.PaymentStatus)
+            ? "Усі стани оплати" : referenceData.PaymentStatus(model.PaymentStatus);
         model.Buildings = await database.Buildings.AsNoTracking().OrderBy(x => x.Address)
             .Select(x => new SelectListItem(x.Address, x.BuildingId.ToString())).ToListAsync(cancellationToken);
         model.Premises = await database.Premises.AsNoTracking().OrderBy(x => x.Building.Address).ThenBy(x => x.Number)

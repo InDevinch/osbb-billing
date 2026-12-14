@@ -11,9 +11,16 @@ using OsbbBilling.Web.Services;
 using OsbbBilling.Web.Middleware;
 using Microsoft.Data.SqlClient;
 using System.Threading.RateLimiting;
+using OsbbBilling.Web.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
 QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+builder.Services.AddOptions<ReferenceDataOptions>()
+    .BindConfiguration("ReferenceData")
+    .Validate(options => options.HasValidLabels(),
+        "Перевірте ReferenceData в appsettings.json: потрібні всі підтримувані коди та непорожні підписи до 80 символів.")
+    .ValidateOnStart();
+builder.Services.AddSingleton<ReferenceDataService>();
 builder.Services.AddControllersWithViews(options =>
 {
     options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(_ => "Вкажіть значення.");

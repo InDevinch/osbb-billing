@@ -26,6 +26,8 @@ dotnet run --project src/OsbbBilling.Web --launch-profile http
 
 Відкрийте адресу з консолі та увійдіть у систему. Перевірка БД доступна бухгалтеру в Development.
 
+Назви способів розрахунку, ролей, станів оплати й рахунків та типів приміщень налаштовуються в секції `ReferenceData` файла `src/OsbbBilling.Web/appsettings.json`. Порядок зміни та перевірки описано в [інструкції адміністратора](docs/administration.md).
+
 ## Доступ
 
 Для даних із `02_DemoData.sql` є тестові логіни `accountant`, `chair`, `owner1` та `owner2`. Навчальний пароль для них — `OsbbDemo2026!`. Це вигадані облікові записи для локальної демонстрації.

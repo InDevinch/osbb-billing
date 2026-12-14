@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace OsbbBilling.Web.Models;
 
@@ -16,7 +17,8 @@ public class FinancialReportViewModel : ChargeFilters
     public string BuildingLabel => Buildings.FirstOrDefault(x => x.Value == BuildingId?.ToString())?.Text ?? "Усі будинки";
     public string PremiseLabel => Premises.FirstOrDefault(x => x.Value == PremiseId?.ToString())?.Text ?? "Усі приміщення";
     public string ServiceLabel => Services.FirstOrDefault(x => x.Value == ServiceId?.ToString())?.Text ?? "Усі послуги";
-    public string PaymentStatusLabel => PaymentStatuses.FirstOrDefault(x => x.Value == PaymentStatus)?.Text ?? "Усі стани оплати";
+    [BindNever]
+    public string PaymentStatusLabel { get; set; } = "Усі стани оплати";
 }
 
 public class ServiceReportRow

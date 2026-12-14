@@ -16,10 +16,7 @@
 </div>
 <div class="mb-3">
     <label asp-for="CalculationMethod" class="form-label"></label>
-    <select asp-for="CalculationMethod" class="form-select" disabled="@Model.HasAssignments">
-        <option value="Area">За площею</option><option value="Residents">За кількістю мешканців</option>
-        <option value="Meter">За лічильником</option><option value="Fixed">Фіксований</option>
-    </select>
+    <select asp-for="CalculationMethod" asp-items="ReferenceData.CalculationMethodOptions" class="form-select" disabled="@Model.HasAssignments"></select>
     @if (Model.HasAssignments)
     {
         <input name="CalculationMethod" value="@Model.CalculationMethod" type="hidden" />

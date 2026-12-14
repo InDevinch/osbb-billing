@@ -18,10 +18,10 @@ public class ChargeQueryService(OsbbDbContext database)
         // Стан визначається за сумою погашення саме цього нарахування.
         return filters.PaymentStatus switch
         {
-            "Unpaid" => query.Where(x => x.Amount > 0 && !x.PaymentAllocations.Any()),
-            "Partial" => query.Where(x => x.PaymentAllocations.Any()
+            PaymentStatuses.Unpaid => query.Where(x => x.Amount > 0 && !x.PaymentAllocations.Any()),
+            PaymentStatuses.Partial => query.Where(x => x.PaymentAllocations.Any()
                 && (x.PaymentAllocations.Sum(a => (decimal?)a.Amount) ?? 0) < x.Amount),
-            "Paid" => query.Where(x => (x.PaymentAllocations.Sum(a => (decimal?)a.Amount) ?? 0) >= x.Amount),
+            PaymentStatuses.Paid => query.Where(x => (x.PaymentAllocations.Sum(a => (decimal?)a.Amount) ?? 0) >= x.Amount),
             _ => query
         };
     }
